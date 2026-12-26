@@ -1,0 +1,23 @@
+{
+  "objective": "Compressed tile bytes requested over one camera path",
+  "conditions": "Four UHD plates, 256-pixel tiles and the same 168 cropped views",
+  "axes": {
+    "cache_mib": {
+      "kind": "integer_range",
+      "bounds": [
+        0,
+        12
+      ],
+      "values": [
+        0,
+        1,
+        4,
+        12
+      ]
+    }
+  },
+  "start": {
+    "cache_mib": 0
+  },
+  "exclude": []
+}

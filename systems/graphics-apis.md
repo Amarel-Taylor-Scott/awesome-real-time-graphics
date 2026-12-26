@@ -1,0 +1,29 @@
+# Graphics APIs
+
+[All systems](README.md) · [Workflows](workflows.md) · [Comparisons](comparisons.md)
+
+| Project | What to try |
+|---|---|
+| [wgpu](https://github.com/gfx-rs/wgpu) · [Read](https://github.com/gfx-rs/wgpu/blob/trunk/README.md) | Use a common Rust graphics API across browser and native targets. Query feature limits and test a compute pass on every intended backend. |
+| [Dawn](https://github.com/google/dawn) · [Read](https://github.com/google/dawn/blob/main/README.md) | A native WebGPU implementation. Compare an adapter’s format support to the textures a browser demo requests. |
+| [MoltenVK](https://github.com/KhronosGroup/MoltenVK) · [Read](https://github.com/KhronosGroup/MoltenVK/blob/main/README.md) | A Vulkan implementation over Metal. Khronos deprecated this project. Its community-maintained repository points readers to KosmicKrisp. Check the platform coverage of both. |
+| [DXVK](https://github.com/doitsujin/dxvk) · [Read](https://github.com/doitsujin/dxvk/blob/master/README.md) | Run supported Direct3D 8 through 11 applications through Vulkan in Wine. Check frame pacing after shader compilation stabilizes. |
+| [vkd3d-proton](https://github.com/HansKristian-Work/vkd3d-proton) · [Read](https://github.com/HansKristian-Work/vkd3d-proton/blob/master/README.md) | Direct3D 12 over Vulkan. Keep this route distinct from DXVK when tracking missing graphics features. |
+| [Diligent Engine](https://github.com/DiligentGraphics/DiligentEngine) · [Read](https://github.com/DiligentGraphics/DiligentEngine/blob/master/README.md) | A cross-platform abstraction over low-level rendering APIs. Compare resource binding and render passes across backends. |
+| [bgfx](https://github.com/bkaradzic/bgfx) · [Read](https://github.com/bkaradzic/bgfx/blob/master/README.md) | Keep a drawing interface across graphics APIs. Compare a scene on two renderers without changing the simulation. |
+| [sokol](https://github.com/floooh/sokol) · [Read](https://github.com/floooh/sokol/blob/master/README.md) | Compact C libraries for graphics, audio and application setup. Track the smallest working native and WebAssembly builds. |
+| [Naga](https://github.com/gfx-rs/naga) · [Read](https://github.com/gfx-rs/naga/blob/master/README.md) | **Archived.** Historical shader translation repository. Development moved to wgpu. Use the old code for comparison and verify the version before translating a shader. See [wgpu](https://github.com/gfx-rs/wgpu). |
+| [Vulkan Memory Allocator](https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator) · [Read](https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator/blob/master/README.md) | Suballocate and track Vulkan device memory. Log allocation peaks while streaming a city block. |
+| [D3D12 Memory Allocator](https://github.com/GPUOpen-LibrariesAndSDKs/D3D12MemoryAllocator) · [Read](https://github.com/GPUOpen-LibrariesAndSDKs/D3D12MemoryAllocator/blob/master/README.md) | Manage resource allocations on Direct3D 12. Examine fragmentation after loading and releasing several large textures. |
+| [Granite](https://github.com/Themaister/Granite) · [Read](https://github.com/Themaister/Granite/blob/master/README.md) | Study a Vulkan render graph. Trace when a reflection target becomes readable and when its memory can be recycled. |
+| [Vulkan Loader](https://github.com/KhronosGroup/Vulkan-Loader) · [Read](https://github.com/KhronosGroup/Vulkan-Loader/blob/main/README.md) | Connect an application to available Vulkan drivers. Record the actual physical device after selecting a driver. |
+| [Vulkan Samples](https://github.com/KhronosGroup/Vulkan-Samples) · [Read](https://github.com/KhronosGroup/Vulkan-Samples/blob/main/README.adoc) | Isolate a Vulkan feature in a small sample before introducing it into the full scene. |
+| [SPIRV-Cross](https://github.com/KhronosGroup/SPIRV-Cross) · [Read](https://github.com/KhronosGroup/SPIRV-Cross/blob/main/README.md) | Inspect resource bindings and translate SPIR-V. Check matrix conventions and coordinate orientation with an asymmetric test object. |
+| [glslang](https://github.com/KhronosGroup/glslang) · [Read](https://github.com/KhronosGroup/glslang/blob/main/README.md) | Validate GLSL and generate shader intermediate code. Record the exact target environment alongside compile diagnostics. |
+| [Slang](https://github.com/shader-slang/slang) · [Read](https://github.com/shader-slang/slang/blob/master/README.md) | Organize modular shader code that can serve multiple compilation targets. Share one scattering function across rendering passes. |
+| [Unity Graphics](https://github.com/Unity-Technologies/Graphics) · [Read](https://github.com/Unity-Technologies/Graphics/blob/master/README.md) | Study Unity’s rendering pipelines and shader libraries. Check which passes are specific to the selected pipeline. |
+| [Zink](https://docs.mesa3d.org/drivers/zink.html) | Route desktop OpenGL through Vulkan. Match the device extensions to the OpenGL version requested by the scene. |
+| [Mesa D3D12](https://docs.mesa3d.org/drivers/d3d12.html) | Use OpenGL over Direct3D 12. Check the application’s required features against the driver’s documented coverage. |
+| [KosmicKrisp](https://docs.mesa3d.org/drivers/kosmickrisp.html) | Explore Mesa’s Vulkan implementation over Metal for Apple hardware. Check platform versions and feature support before choosing a target. |
+| [Metal shader converter](https://developer.apple.com/metal/shader-converter/) | Convert DirectX Intermediate Language shader code to a Metal library. Verify how resource bindings transfer for a complex material. |
+| [Godot renderers](https://github.com/godotengine/godot-docs/blob/a272665d44635ec24da0d73835198b3273c58053/tutorials/rendering/renderers.rst) | Compare Forward+, Mobile and Compatibility renderer features. Test the hardest effect on the least capable intended device. |

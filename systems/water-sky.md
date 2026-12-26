@@ -1,0 +1,22 @@
+# Water & sky
+
+[All systems](README.md) · [Workflows](workflows.md) · [Comparisons](comparisons.md)
+
+| Project | What to try |
+|---|---|
+| [WebGPU Ocean • iodiot](https://github.com/iodiot/webgpu-ocean) · [Read](https://github.com/iodiot/webgpu-ocean/blob/main/README.md) | Follow the transition from long swells to short ripples. Inspect a distant horizon for interference and a near reflection for fine detail. |
+| [WebGPU Ocean • pratikv](https://github.com/pratikv/webgpu-ocean) · [Read](https://github.com/pratikv/webgpu-ocean/blob/main/README.md) | Study a browser fluid simulation. Freeze camera motion and compare the surface with the underlying fluid update. |
+| [Three Fluid FX](https://github.com/artcodev/three-fluid-fx) · [Read](https://github.com/artcodev/three-fluid-fx/blob/main/README.md) | Explore a two-dimensional solver under WebGL and WebGPU. Use a thin flow field to move mist through a shaft of light. |
+| [Three.js Water Free](https://github.com/baditaflorin/threejs-water-free) · [Read](https://github.com/baditaflorin/threejs-water-free/blob/main/README.md) | Read the WebGPU ocean implementation. Increase patch scale and inspect whether waves repeat too visibly. |
+| [WebGPU Fluid Sim](https://github.com/jeroenwjb/webgpu-fluid-sim) · [Read](https://github.com/jeroenwjb/webgpu-fluid-sim/blob/master/README.md) | Trace a stable-fluids solver. Vary the pressure iterations and inspect the result around a single obstacle. |
+| [WebGPU Water](https://github.com/jeantimex/webgpu-water) · [Read](https://github.com/jeantimex/webgpu-water/blob/main/README.md) | Inspect a WebGPU port of a WebGL pool. Follow how the height surface distorts a reflection. |
+| [Fluid WebGPU](https://github.com/dr-chunshui/fluid-webgpu) · [Read](https://github.com/dr-chunshui/fluid-webgpu/blob/main/README.md) | Compare smoothed particle hydrodynamics and particle-in-cell approaches. Check how each preserves a small splash over many timesteps. |
+| [Waterfall](https://github.com/nikolai3d/waterfall) · [Read](https://github.com/nikolai3d/waterfall/blob/main/README.md) | Compare a WebGPU compute path and a WebGL 2 pass-based solver as water hits movable rocks. The upstream uses several modules. The local single-file editions have separate test results. |
+| [WebGPU Native Examples](https://github.com/samdauwe/webgpu-native-examples) · [Read](https://github.com/samdauwe/webgpu-native-examples/blob/master/README.md) | Trace one WebGPU technique in native code. Identify the buffers and bind groups needed for a minimal browser equivalent. |
+| [Caustic Volume](https://github.com/ScottieFox/caustic-volume) · [Read](https://github.com/ScottieFox/caustic-volume/blob/main/README.md) | Study how a moving surface focuses light beneath the water. Both single HTML examples load Three.js from a CDN, so the packaging class is B. |
+| [Fluid Sim](https://github.com/SebLague/Fluid-Sim) · [Read](https://github.com/SebLague/Fluid-Sim/blob/main/README.md) | Inspect how the particle simulation and visualization relate. Cache the same particle trajectory to compare two surface renderers. |
+| [WebGL Fluid Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation) · [Read](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation/blob/master/README.md) | Study a responsive field in WebGL. Compare vorticity and dissipation for an ink plume and a layer of steam. |
+| [Fluid • dli](https://github.com/dli/fluid) · [Read](https://github.com/dli/fluid/blob/master/README.md) | Track how GPU particles become a visible three-dimensional liquid. Inspect depth smoothing near the silhouette. |
+| [Sky Atmosphere](https://github.com/sebh/UnrealEngineSkyAtmosphere) · [Read](https://github.com/sebh/UnrealEngineSkyAtmosphere/blob/master/README.md) | A reference implementation for scalable atmosphere rendering. Compare scattering at the horizon and directly overhead. |
+| [Precomputed Atmospheric Scattering](https://github.com/ebruneton/precomputed_atmospheric_scattering) · [Read](https://github.com/ebruneton/precomputed_atmospheric_scattering/blob/master/README.md) | Trace how lookup tables reduce repeated sky calculations. Inspect the color transition from daylight to twilight. |
+| [Crest](https://github.com/wave-harmonic/crest) · [Read](https://github.com/wave-harmonic/crest/blob/master/README.md) | Inspect a Unity water system and its level-of-detail strategy. The linked project targets Unity’s built-in renderer. Verify other pipeline support separately. |

@@ -1,0 +1,41 @@
+{
+  "sample_rate": 4,
+  "scan_width": 1280,
+  "ffmpeg_threads": 3,
+  "opencv_threads": 2,
+  "max_seconds": 45,
+  "features": 10500,
+  "quality": 0.006,
+  "spacing": 5,
+  "pyramid": 4,
+  "window": 23,
+  "fb_error": 1.05,
+  "pose_error": 1.38,
+  "triangulate_error": 2.4,
+  "confidence": 0.999,
+  "minimum_points": 55,
+  "base_fraction": 0.3,
+  "ransac_trials": 260,
+  "min_parallax_deg": 0.6,
+  "homography_error": 1.55,
+  "maximum_plane_fraction": 0.93,
+  "seed": 233,
+  "maximum_edge_px": 56,
+  "maximum_depth_ratio": 1.31,
+  "maximum_translation": 120,
+  "minimum_geometry_fraction": 0.24,
+  "minimum_pose_inliers": 0.4,
+  "holdout_stride": 5,
+  "seek_margin_s": 0.05,
+  "clip": [
+    0.001,
+    10000.0
+  ],
+  "field_of_view_range": [
+    4,
+    169
+  ],
+  "projection_tolerance_px": 0.002,
+  "homogeneous_floor": 1e-10,
+  "minimum_s": 1.0
+}

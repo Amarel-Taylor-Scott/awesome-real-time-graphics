@@ -1,0 +1,91 @@
+{
+  "en": [
+    "single HTML",
+    "one file",
+    "offline",
+    "source code"
+  ],
+  "ja": [
+    "単一HTML",
+    "一枚のHTML",
+    "ソースコード"
+  ],
+  "zh": [
+    "单文件HTML",
+    "离线运行",
+    "源代码"
+  ],
+  "ko": [
+    "단일 HTML",
+    "오프라인",
+    "소스 코드"
+  ],
+  "pt": [
+    "arquivo único",
+    "código-fonte"
+  ],
+  "es": [
+    "un solo archivo",
+    "código fuente"
+  ],
+  "fr": [
+    "fichier HTML unique",
+    "code source"
+  ],
+  "de": [
+    "eine HTML-Datei",
+    "Quellcode"
+  ],
+  "it": [
+    "un solo file HTML",
+    "codice sorgente"
+  ],
+  "nl": [
+    "één HTML-bestand",
+    "broncode"
+  ],
+  "pl": [
+    "jeden plik HTML",
+    "kod źródłowy"
+  ],
+  "tr": [
+    "tek HTML dosyası",
+    "kaynak kodu"
+  ],
+  "ru": [
+    "один HTML-файл",
+    "исходный код"
+  ],
+  "uk": [
+    "один HTML-файл",
+    "вихідний код"
+  ],
+  "ar": [
+    "ملف HTML واحد",
+    "شفرة المصدر"
+  ],
+  "hi": [
+    "एक HTML फ़ाइल",
+    "सोर्स कोड"
+  ],
+  "th": [
+    "ไฟล์ HTML เดียว",
+    "ซอร์สโค้ด"
+  ],
+  "vi": [
+    "một tệp HTML",
+    "mã nguồn"
+  ],
+  "id": [
+    "satu berkas HTML",
+    "kode sumber"
+  ],
+  "fil": [
+    "iisang HTML file",
+    "source code"
+  ],
+  "ms": [
+    "satu fail HTML",
+    "kod sumber"
+  ]
+}

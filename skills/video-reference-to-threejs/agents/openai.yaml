@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video reference to Three.js"
+  short_description: "Measure a shot and reconstruct a Three.js camera"
+  default_prompt: "Use $video-reference-to-threejs to measure the supplied shot, reconstruct its camera in Three.js and compare an original scene to the reference."

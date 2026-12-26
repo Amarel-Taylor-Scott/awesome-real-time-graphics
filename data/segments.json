@@ -1,0 +1,92 @@
+{
+  "segments": [
+    {
+      "start": 0,
+      "frames": 72,
+      "sha256": "9dbb9b9e149415fff565da102b163972a6c15546d95fb3bf44eed1b679daa486",
+      "seconds": 218.6296,
+      "peak_pss_mib": 1663.48
+    },
+    {
+      "start": 72,
+      "frames": 72,
+      "sha256": "613f120f0ba861c53b4b043f134538e64d538c312da2f536f8123fc5f89f8753",
+      "seconds": 181.7615,
+      "peak_pss_mib": 1573.863
+    },
+    {
+      "start": 144,
+      "frames": 72,
+      "sha256": "ab32d4245f39114bd0b2ba9b36d0ede868a38b6023202d9ee5f6512be88e748b",
+      "seconds": 123.6275,
+      "peak_pss_mib": 1503.302
+    },
+    {
+      "start": 216,
+      "frames": 72,
+      "sha256": "4fa08d6f5c8ee4661b331189b0bc4e4d1b083fae1541367d66651bd3f2adc127",
+      "seconds": 185.9859,
+      "peak_pss_mib": 1565.04
+    },
+    {
+      "start": 288,
+      "frames": 72,
+      "sha256": "05fac0dca437d5ecb7af940323769e3fab0589ad45d4a6ca1b0d46e3543b57cf",
+      "seconds": 158.8153,
+      "peak_pss_mib": 1459.892
+    },
+    {
+      "start": 360,
+      "frames": 72,
+      "sha256": "9636280679412b6ca31c3bca8a588eef7af195ea8c1df0ebe90d9407ce147b2d",
+      "seconds": 161.6371,
+      "peak_pss_mib": 1454.799
+    },
+    {
+      "start": 432,
+      "frames": 72,
+      "sha256": "5704b0fed435898c685c9f100de1832e2d97d578af89b75596e364c4ad4e0606",
+      "seconds": 180.3429,
+      "peak_pss_mib": 1490.662
+    },
+    {
+      "start": 504,
+      "frames": 72,
+      "sha256": "07b2355079979d4dbdb8d193044e546b00c7a1a02c9c22d1e4ae12f0b8645ee9",
+      "seconds": 181.7953,
+      "peak_pss_mib": 1645.295
+    },
+    {
+      "start": 576,
+      "frames": 72,
+      "sha256": "4a2898d4ca2af20501e614eb953c415b6d715e6219aa9def6d436a826ee56902",
+      "seconds": 135.3399,
+      "peak_pss_mib": 1430.572
+    },
+    {
+      "start": 648,
+      "frames": 72,
+      "sha256": "24fe5fd18f1e9d64ebec800e6eb8023d663e7b8ced6e1d5146749510d3c2c79b",
+      "seconds": 147.3491,
+      "peak_pss_mib": 1502.656
+    }
+  ],
+  "release_sha256": "be12fddb869d6743cfec55146d0ff3fa6594dabd5a3909333aaa6442e6d46524",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "decoded_picture": {
+    "analysis_width": 480,
+    "decoded_frames": 720,
+    "adjacent_gray_change": {
+      "median": 2.084868827160494,
+      "p95": 2.628059413580247,
+      "max": 2.775239197530864,
+      "frame_after_max": 504,
+      "identical_pairs": 0
+    },
+    "seam_gray_change": 2.358695987654321,
+    "seam_to_median": 1.1313402344198165,
+    "sha256": "73ee962f009b607e66a441780116d7012010de3ea3dac486550d4058f1fe2f43"
+  }
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "width": 640,
+    "height": 360,
+    "driver": "softpipe",
+    "ordered": false,
+    "gl_status": "GL_NO_ERROR",
+    "first_sha256": "9891daf7c2bf09620271cb8699dd03a834ef9c2ed0984bcd52d7c1cda5dd0e59",
+    "reference_sha256": "9cd8e25c8cb8afa04f5f6b09e44b5de5e03eec6b88a9889157ce3d002185ef65",
+    "timings_s": [
+      10.057201842078939,
+      10.343514251988381
+    ],
+    "result": {
+      "mean_abs": 38.58692563657407,
+      "max_abs": 188,
+      "changed": 223250,
+      "rgb_range": [
+        156,
+        139,
+        152
+      ]
+    },
+    "drift": {
+      "mean_abs": 0.5704325810185186,
+      "max_abs": 28,
+      "changed": 56043,
+      "rgb_range": [
+        156,
+        139,
+        152
+      ]
+    }
+  },
+  {
+    "width": 640,
+    "height": 360,
+    "driver": "softpipe",
+    "ordered": true,
+    "gl_status": "GL_NO_ERROR",
+    "first_sha256": "4e4d467fb788c5c3a9cd7d30f2a369d0cd145a3717a08fcee1a2ef7b9bde69bd",
+    "reference_sha256": "9cd8e25c8cb8afa04f5f6b09e44b5de5e03eec6b88a9889157ce3d002185ef65",
+    "timings_s": [
+      24.094551935093477,
+      25.924217117018998
+    ],
+    "result": {
+      "mean_abs": 0.6774377893518518,
+      "max_abs": 99,
+      "changed": 126350,
+      "rgb_range": [
+        254,
+        241,
+        251
+      ]
+    },
+    "drift": {
+      "mean_abs": 1.4345341435185186,
+      "max_abs": 136,
+      "changed": 137362,
+      "rgb_range": [
+        254,
+        241,
+        251
+      ]
+    }
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "driver": "softpipe",
+    "ordered": true,
+    "gl_status": "GL_NO_ERROR",
+    "first_sha256": "da1450e49eee31b30d34808ae92d04fc1369acf19ed61c7b17a2b25531b10dff",
+    "reference_sha256": "3e595446f6475aa5def9ec6896cd5cd36f7d78489c926348b1c7ac3632925bfd",
+    "timings_s": [
+      225.7273385808803,
+      240.25959642394446
+    ],
+    "result": {
+      "mean_abs": 0.6208588927469135,
+      "max_abs": 108,
+      "changed": 1032749,
+      "rgb_range": [
+        254,
+        241,
+        251
+      ]
+    },
+    "drift": {
+      "mean_abs": 1.4601732896090536,
+      "max_abs": 179,
+      "changed": 1232648,
+      "rgb_range": [
+        254,
+        241,
+        251
+      ]
+    }
+  }
+]

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Camera study</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1117;--glass:#111c24;--hi:#afe8ca;--muted:#98aab6;--line:#283741}
+*{box-sizing:border-box}body{max-width:1260px;margin:auto;background:var(--bg);padding:clamp(12px,3vw,40px);font:15px/1.5 system-ui;color:#edf3f4}
+header,nav,.wrap,.meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,.meta{justify-content:space-between}small,label,output{font-size:13px;color:var(--muted)}.caps{letter-spacing:.18em;text-transform:uppercase;color:var(--hi);font-size:11px;font-weight:650}
+h1{font-weight:530;letter-spacing:-.036em;line-height:1.15;font-size:clamp(25px,3.25vw,46px);margin:5px 0 10px}
+#viewport{overflow:hidden;position:relative;display:grid;place-items:center;background:#040910;border-radius:13px 13px 0 0;margin-top:17px}
+canvas{display:block;width:100%;height:100%;touch-action:none}#read{position:absolute;inset:15px auto auto 15px;font:12px ui-monospace,monospace;letter-spacing:.04em;color:#f2fbf7;background:#0d1c23db;padding:8px 13px;border-radius:6px;pointer-events:none}
+nav{border-radius:0 0 13px 13px;padding:13px;background:var(--glass);margin-bottom:20px}
+button,select,a{font:inherit;color:#e1eeef;border:1px solid var(--line);padding:8px 15px;text-decoration:none;border-radius:8px;cursor:pointer;background:#16242e;display:inline-flex;align-items:center;gap:10px}
+button:hover,select:hover,a:hover{border-color:var(--hi)}#play,button[aria-pressed=true]{color:#10271c;background:var(--hi)}#play{min-width:85px;justify-content:center}
+input{flex:1 1 150px;min-width:0;accent-color:var(--hi)}output{font-variant-numeric:tabular-nums;font-family:monospace}
+#counts{color:var(--hi);font-variant-numeric:tabular-nums}p{max-width:80ch;line-height:1.6;color:#b2c1cb}
+details{border-top:1px solid var(--line);padding:16px 0}summary{cursor:pointer}#credit{display:block;margin:12px 0;overflow-wrap:anywhere}#fail{color:#ffd2a6}
+@media(max-width:650px){#read{font-size:10px;padding:4px 7px;inset:8px auto auto 8px}nav{padding:10px;gap:8px}button,select,a{font-size:13px;padding:7px 10px}input{flex-basis:90px}nav output{width:100%}}
+</style><!--MODULES--></head><body>
+<header><div><div class="caps">Field notes &nbsp; / &nbsp; Camera study</div><h1 id="name"></h1></div>
+<div class="wrap"><select aria-label="Geometry" id="look"><option value="color">Surface and points</option><option value="points">Points</option><option value="wire">Wireframe</option><option value="depth">Distance</option></select><button id="orbit" aria-pressed="false">Orbit</button><a href="camera.glb" download>Save GLB ↗</a></div></header>
+<main><div id="viewport"><div id="read" aria-hidden="true"></div></div>
+<nav><button id="play">Play</button><input type="range" min="0" step=".001" value="0" aria-label="Source camera time" id="seek"><output id="now"></output><button id="reset">Reset view</button></nav>
+<div id="fail" role="alert">Loading local geometry. WebGL 2 and a modern browser are required.</div>
+<div class="meta"><span id="counts"></span><small id="check"></small></div>
+<p id="hint">Play follows the original camera. Orbit lets you inspect the geometry from the outside. Gaps mark places without enough stationary, well-tracked features. No surface was inferred across those gaps.</p>
+<details><summary>Source and precision</summary><p id="fit"></p><small id="credit"></small></details></main>
+<script type="module">
+import * as T from 'three';import {OrbitControls} from 'orbit';
+const m=__SURVEY__;
+const by=k=>document.getElementById(k),panel=by('viewport'),seek=by('seek'),play=by('play'),orbit=by('orbit');
+document.title=by('name').textContent=m.title;
+by('credit').textContent=m.credit+' · '+m.source;
+by('fit').textContent='A horizontal field of view of '+m.hfov+'° was assumed. Translation is relative to one measured baseline. Rotations and camera centers are sampled from the fit. The error uses tracks left out of the intermediate pose fits. Those points also contributed to the two-view solution, so this check measures internal consistency. It cannot establish distance in meters.';
+by('counts').textContent=m.vertices.toLocaleString('en')+' landmarks   ·   '+m.triangles.toLocaleString('en')+' triangles   ·   '+m.cam.length+' camera poses';
+by('check').textContent='Intermediate projection error  /  '+m.check.median.toFixed(2)+' px median, '+m.check.p90.toFixed(2)+' px at 90%';
+panel.style.aspectRatio=m.aspect;
+let renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});panel.appendChild(renderer.domElement);
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(m.vfov,m.aspect,...m.clip),survey=new T.PerspectiveCamera(45,m.aspect,...m.clip);
+const controls=new OrbitControls(survey,renderer.domElement);controls.enabled=false;
+const arrays=m.arrays.map((v,i)=>{let bytes=Uint8Array.from(atob(v),c=>c.charCodeAt(0));return i===2?new Uint32Array(bytes.buffer):new Float32Array(bytes.buffer)});
+const base=new T.BufferGeometry(),pointGeo=new T.BufferGeometry(),color=new T.BufferAttribute(arrays[1],3),position=new T.BufferAttribute(arrays[0],3);
+for(let geo of [base,pointGeo])geo.setAttribute('position',position).setAttribute('color',color);
+base.setIndex(new T.BufferAttribute(arrays[2],1));base.computeBoundingSphere();
+const surface=new T.Mesh(base,new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}));
+const dots=new T.Points(pointGeo,new T.PointsMaterial({vertexColors:true,size:2.75,sizeAttenuation:false}));
+scene.add(surface,dots);
+let focus=new T.Vector3(),sorted=[];
+for(let i=0;i<position.count;i++)sorted.push(-position.getZ(i));sorted.sort((a,b)=>a-b);
+const median=sorted[Math.floor(sorted.length/2)],range=Math.max(sorted[Math.floor(sorted.length*.9)]-sorted[Math.floor(sorted.length*.1)],1e-4);
+let distance=new Float32Array(arrays[1].length);
+for(let i=0;i<position.count;i++){let k=T.MathUtils.clamp(.5+(.85*(median+position.getZ(i))/range),0,1);new T.Color('#284670').lerp(new T.Color('#92ebcd'),k).toArray(distance,3*i)}
+const depthColor=new T.BufferAttribute(distance,3);
+const poses=m.cam.map(([t,x,y,z,a,b,c,d])=>({t,p:new T.Vector3(x,y,z),q:new T.Quaternion(a,b,c,d).normalize()}));
+const trail=new T.Line(new T.BufferGeometry().setFromPoints(poses.map(r=>r.p)),new T.LineBasicMaterial({color:0x87ffca}));
+const marker=new T.Group();marker.add(new T.Mesh(new T.SphereGeometry(.018*median,16,12),new T.MeshBasicMaterial({color:0xf8a870})));
+const frustum=[],depth=.13*median,height=depth*Math.tan(m.vfov*Math.PI/360),width=height*m.aspect;
+for(let p of [[-1,-1],[-1,1],[1,1],[1,-1]]){
+ let dest=new T.Vector3(p[0]*width,p[1]*height,-depth);frustum.push(new T.Vector3(),dest);frustum.push(dest,new T.Vector3(p[1]*width,-p[0]*height,-depth))}
+marker.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(frustum),new T.LineBasicMaterial({color:0xecbb8e})));scene.add(trail,marker);
+let t=0,limit=poses.at(-1).t,prev=0,running=false,free=false;seek.max=limit;
+function render(){
+ let i=0;while(i<poses.length-2&&poses[i+1].t<t)i++;
+ let a=poses[i],b=poses[i+1],k=T.MathUtils.clamp((t-a.t)/(b.t-a.t),0,1);
+ camera.position.lerpVectors(a.p,b.p,k);camera.quaternion.slerpQuaternions(a.q,b.q,k);
+ marker.position.copy(camera.position);marker.quaternion.copy(camera.quaternion);
+ marker.visible=trail.visible=free;
+ renderer.render(scene,free?survey:camera);
+ by('read').textContent=free?'ORBIT   /   DRAG TO EXPLORE':'SOURCE   /   '+(m.start+t).toFixed(2)+' s';
+ by('now').textContent=t.toFixed(2)+' / '+limit.toFixed(2)+' s';seek.value=t
+}
+function orbitMode(value){
+ free=value;orbit.setAttribute('aria-pressed',free);orbit.textContent=free?'Follow':'Orbit';controls.enabled=free;
+ if(free){survey.position.set(median*1.08,median*.57,median*.68);controls.target.set(0,0,-median*.61);controls.update()}
+ render()
+}
+function toggle(value){if(value&&t>=limit)t=0;running=value;prev=performance.now();play.textContent=running?'Pause':'Play';if(running)requestAnimationFrame(tick)}
+function tick(now){if(!running)return;t=Math.min(t+Math.max(0,(now-prev)*.001),limit);prev=now;render();if(t>=limit)toggle(false);else requestAnimationFrame(tick)}
+function resize(){renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(panel.clientWidth,panel.clientHeight,false);render()}
+play.onclick=()=>toggle(!running);orbit.onclick=()=>orbitMode(!free);seek.oninput=()=>{toggle(false);t=Number(seek.value);render()};
+by('look').onchange=e=>{let opt=e.target.value;for(let geo of [base,pointGeo])geo.setAttribute('color',opt==='depth'?depthColor:color);surface.material.wireframe=opt==='wire';surface.visible=opt!=='points';render()};
+by('reset').onclick=()=>{toggle(false);t=0;orbitMode(false)};
+controls.addEventListener('change',()=>{if(free)render()});new ResizeObserver(resize).observe(panel);
+resize();by('fail').textContent='';document.body.dataset.ready='yes';
+</script></body></html>

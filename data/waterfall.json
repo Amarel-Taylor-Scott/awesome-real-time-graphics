@@ -1,0 +1,40 @@
+[
+  {
+    "build": "WebGPU",
+    "source": "https://github.com/nikolai3d/waterfall/tree/187e996c021483efb3128025a2107c3e93643668",
+    "sha256": "d82f5daed9f8cdc89617145f5ac9c2b0a35b3a118dc4f15785dea798193abac7",
+    "bytes": 290545,
+    "browser": "151.0.7922.34",
+    "driver": "ANGLE (NVIDIA, Vulkan 1.4.329 (NVIDIA NVIDIA GeForce RTX 3060 (0x00002504)), NVIDIA)",
+    "license": "MIT",
+    "observation": "147,456 particles. A rock tank and waterfall rendered at 1280 × 720. Pause, camera drag, particle view and resume all responded.",
+    "date": "2026-12-26",
+    "canvas": [
+      [
+        1280,
+        720
+      ]
+    ],
+    "extra_requests": 0,
+    "script_errors": 0
+  },
+  {
+    "build": "WebGL 2 on CPU",
+    "source": "https://github.com/nikolai3d/waterfall/tree/187e996c021483efb3128025a2107c3e93643668",
+    "sha256": "90b624def6f2ac7d33e711ce1a5f264bead43466df8ea4e42b5bdec27a3f6292",
+    "bytes": 293000,
+    "browser": "151.0.7922.34",
+    "driver": "ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 22.1.2 256 bits) (0x00000000)), llvmpipe)",
+    "license": "MIT",
+    "observation": "16,384 particles. ANGLE used Mesa Vulkan on the CPU with device nodes hidden. The 896 × 504 canvas supported pause, settings and particle view. Motion was slow.",
+    "date": "2026-12-26",
+    "canvas": [
+      [
+        896,
+        504
+      ]
+    ],
+    "extra_requests": 0,
+    "script_errors": 0
+  }
+]

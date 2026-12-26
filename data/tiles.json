@@ -1,0 +1,49 @@
+{
+  "settings": {
+    "tile": 256,
+    "level": 3,
+    "frames": [
+      "pass",
+      "creek",
+      "falls",
+      "sound"
+    ],
+    "cache_mb": [
+      0,
+      1,
+      4,
+      12
+    ],
+    "size": [
+      640,
+      360
+    ],
+    "verify_mb": 1,
+    "route": [
+      [
+        1,
+        22
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        1,
+        6
+      ]
+    ]
+  },
+  "archive_bytes": 82247005,
+  "sha256": "6b0005e5a76d2672ceb34397f27167ba2d78c6d8e665a4e360506cba07e61b87",
+  "validated_crops": {
+    "pass": 40,
+    "creek": 40,
+    "falls": 40,
+    "sound": 40
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test project lessons"
+  short_description: "Test which design choices transfer across projects"
+  default_prompt: "Use $test-project-lessons to turn a recurring technique into an isolated experiment and document where it stops working."

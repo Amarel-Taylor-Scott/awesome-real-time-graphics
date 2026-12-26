@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compare render backends"
+  short_description: "Measure CPU and GPU rendering against the same frame"
+  default_prompt: "Use $compare-render-backends to compare the actual drivers, image quality, time and memory on one representative scene."

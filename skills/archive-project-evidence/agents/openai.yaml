@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project evidence library"
+  short_description: "Index source, public builds and their dependencies"
+  default_prompt: "Use $archive-project-evidence to preserve public projects with hashes and separate source trees from playable files."

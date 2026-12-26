@@ -1,0 +1,23 @@
+# Render farms & video
+
+[All systems](README.md) · [Workflows](workflows.md) · [Comparisons](comparisons.md)
+
+| Project | What to try |
+|---|---|
+| [OpenCue](https://github.com/AcademySoftwareFoundation/OpenCue) · [Read](https://github.com/AcademySoftwareFoundation/OpenCue/blob/master/README.md) | Organize render jobs and workers. Keep a manifest of each frame range, expected output and retry so a failed worker loses only one interval. |
+| [Open RV](https://github.com/AcademySoftwareFoundation/OpenRV) · [Read](https://github.com/AcademySoftwareFoundation/OpenRV/blob/main/README.md) | Inspect image sequences at playback rate. Check for color shifts and artifacts where render batches meet. |
+| [OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) · [Read](https://github.com/AcademySoftwareFoundation/OpenTimelineIO/blob/main/README.md) | Represent editorial cuts and media references. Check frame-rate conversions when moving a camera sequence between applications. |
+| [Rez](https://github.com/AcademySoftwareFoundation/rez) · [Read](https://github.com/AcademySoftwareFoundation/rez/blob/main/README.md) | Resolve reproducible package environments. Lock renderer and plugin versions for the lifetime of a shot. |
+| [Deadline Cloud for Blender](https://github.com/aws-deadline/deadline-cloud-for-blender) · [Read](https://github.com/aws-deadline/deadline-cloud-for-blender/blob/mainline/README.md) | Inspect how Blender submissions describe dependencies and jobs. Estimate costs separately before considering remote execution. |
+| [Deadline Cloud Worker Agent](https://github.com/aws-deadline/deadline-cloud-worker-agent) · [Read](https://github.com/aws-deadline/deadline-cloud-worker-agent/blob/mainline/README.md) | Study how a render worker acquires a task, reports progress and releases resources. Check the cost and credentials boundary before any deployment. |
+| [PyFarm Agent](https://github.com/pyfarm/pyfarm-agent) · [Read](https://github.com/pyfarm/pyfarm-agent/blob/master/README.rst) | Study an earlier render worker design. Inspect the queue and job lifecycle before considering compatibility. |
+| [Flamenco Server](https://github.com/armadillica/flamenco) · [Read](https://github.com/armadillica/flamenco/blob/master/README.md) | **Archived.** An archived Blender render-server implementation. Use the current Flamenco project for active workflows. See [Flamenco](https://flamenco.blender.org/). |
+| [Remotion](https://github.com/remotion-dev/remotion) · [Read](https://github.com/remotion-dev/remotion/blob/main/README.md) | Drive composition by frame index in React. Check font loading, frame stepping and current project terms before producing a series. |
+| [Mediabunny](https://github.com/Vanilagy/mediabunny) · [Read](https://github.com/Vanilagy/mediabunny/blob/main/README.md) | Read, write and convert media in JavaScript. Check timestamp continuity and browser codec support on a short segment. |
+| [CCapture.js](https://github.com/spite/ccapture.js) · [Read](https://github.com/spite/ccapture.js/blob/master/README.md) | Inspect fixed-step canvas recording. Compare the motion in a slow render with the animation played in real time. |
+| [WebGL2Video](https://github.com/Avi130805/webgl2video) · [Read](https://github.com/Avi130805/webgl2video/blob/main/README.md) | Study GPU-backed browser capture. Verify the encoded frame count, color range and duration of the exported file. |
+| [HTML5 Animation Video Renderer](https://github.com/dtinth/html5-animation-video-renderer) · [Read](https://github.com/dtinth/html5-animation-video-renderer/blob/master/README.md) | Read a historical Node.js animation capture pipeline. Separate the browser frame clock from wall time and encoding. |
+| [FFmpeg](https://github.com/FFmpeg/FFmpeg) · [Read](https://github.com/FFmpeg/FFmpeg/blob/master/README.md) | Encode and inspect timed frames. Check actual stream length, color metadata, audio sync and the decoded loop boundary. |
+| [WebCodecs](https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API) | Feed video frames and timestamps directly to an encoder. Use a separate container writer, then check the finished file for missing frames. |
+| [Unreal Movie Render Pipeline](https://dev.epicgames.com/documentation/en-us/unreal-engine/movie-render-pipeline-in-unreal-engine) | Queue shot ranges and save reusable settings in Unreal Engine. Inspect the first frame after every cut for incomplete temporal effects. |
+| [Flamenco](https://flamenco.blender.org/) | Divide a Blender job among authorized workers. Check shared paths and render one frame on each worker before a long run. |

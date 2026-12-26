@@ -1,0 +1,22 @@
+# Browser rendering
+
+[All systems](README.md) · [Workflows](workflows.md) · [Comparisons](comparisons.md)
+
+| Project | What to try |
+|---|---|
+| [Three.js Ray Tracing](https://github.com/ehtick/threejs-RayTracing) · [Read](https://github.com/ehtick/threejs-RayTracing/blob/main/README.md) | Load an original model in a WebGPU ray tracer. Compare indirect light around a dark corner and the time to show the first frame. |
+| [QuasiRay](https://github.com/jordan-gibbs/QuasiRay) · [Read](https://github.com/jordan-gibbs/QuasiRay/blob/main/README.md) | Study lighting cached with Gaussian splats on triangle surfaces. Pan slowly past an occluder to see how quickly new surfaces settle. |
+| [WebGPU Path Tracer](https://github.com/daikiad/webgpu-path-tracer) · [Read](https://github.com/daikiad/webgpu-path-tracer/blob/main/README.md) | Edit glTF materials and the camera while a compute shader integrates light. Check exactly which edits reset accumulation. |
+| [Three.js](https://github.com/mrdoob/three.js) · [Read](https://github.com/mrdoob/three.js/blob/dev/README.md) | The common browser engine for this collection. Freeze the camera and add one render pass at a time. |
+| [Postprocessing](https://github.com/pmndrs/postprocessing) · [Read](https://github.com/pmndrs/postprocessing/blob/main/README.md) | Combine post effects with Three.js. Inspect the render target format and time each enabled effect at a fixed resolution. |
+| [Sky](https://github.com/pmndrs/sky) · [Read](https://github.com/pmndrs/sky/blob/main/README.md) | Physically based sky and atmosphere for the Three.js WebGPU renderer. Test cloud and surface lighting together at sunset. |
+| [Three GPU Path Tracer](https://github.com/gkjohnson/three-gpu-pathtracer) · [Read](https://github.com/gkjohnson/three-gpu-pathtracer/blob/main/README.md) | Compare progressive illumination against a real-time scene. Pin its compatible three-mesh-bvh version before studying changing APIs. |
+| [Three Mesh BVH](https://github.com/gkjohnson/three-mesh-bvh) · [Read](https://github.com/gkjohnson/three-mesh-bvh/blob/master/README.md) | Accelerate spatial queries. Time a set of picking rays against dense foliage with and without the bounding volume hierarchy. |
+| [Realism Effects](https://github.com/0beqz/realism-effects) · [Read](https://github.com/0beqz/realism-effects/blob/main/readme.md) | Inspect screen-space illumination and reflection effects. Pan past objects leaving the frame to test missing information and temporal artifacts. |
+| [Screen Space Reflections](https://github.com/0beqz/screen-space-reflections) · [Read](https://github.com/0beqz/screen-space-reflections/blob/main/readme.md) | **Archived.** Archived implementation. Study reflection history, then follow the project’s link to realism-effects for later development. See [Realism Effects](https://github.com/0beqz/realism-effects). |
+| [Three Geospatial](https://github.com/takram-design-engineering/three-geospatial) · [Read](https://github.com/takram-design-engineering/three-geospatial/blob/main/README.md) | Investigate rendering planetary distances in Three.js. Watch the precision of nearby geometry while moving far from the origin. |
+| [Three glTF extensions](https://github.com/takahirox/three-gltf-extensions) · [Read](https://github.com/takahirox/three-gltf-extensions/blob/main/README.md) | Test custom loader and exporter plugins on one material before moving the entire asset library. |
+| [Custom Shader Material](https://github.com/FarazzShaikh/THREE-CustomShaderMaterial) · [Read](https://github.com/FarazzShaikh/THREE-CustomShaderMaterial/blob/main/README.md) | Add local shading logic to Three.js materials. Check that the modified surface and its shadow use the same displacement. |
+| [Three Quarks](https://github.com/Alchemist0823/three.quarks) · [Read](https://github.com/Alchemist0823/three.quarks/blob/master/README.md) | Author particle systems. Split waterfall effects into heavy drops, spray and a soft mist field. Measure the fill cost of each pass. |
+| [OffscreenCanvas](https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas) | Move an independent canvas to a worker and time input events during a model change. Watch for the cost of transferring large buffers. |
+| [WebGPURenderer](https://threejs.org/docs/pages/WebGPURenderer.html) | Test the default backend and forceWebGL with matching views. Record the selected path and any missing effects before delivery. |

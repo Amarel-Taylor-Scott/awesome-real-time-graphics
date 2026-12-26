@@ -1,0 +1,4 @@
+interface:
+  display_name: "Trace project systems"
+  short_description: "Find how a project produces a visible result"
+  default_prompt: "Use $trace-project-systems to follow a visual effect from source data through modeling, simulation and rendering."

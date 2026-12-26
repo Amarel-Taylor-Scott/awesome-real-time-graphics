@@ -1,0 +1,250 @@
+{
+  "profiles": {
+    "browser": {
+      "anchors": [
+        "Three.js",
+        "WebGPU",
+        "WGSL",
+        "Three.js TSL",
+        "WebGL2"
+      ],
+      "terms": [
+        "procedural",
+        "physically based",
+        "single HTML",
+        "source code",
+        "photorealistic",
+        "raymarched",
+        "shader breakdown"
+      ],
+      "symbols": [
+        "MeshPhysicalMaterial",
+        "GPUComputePipeline",
+        "WebGPURenderer",
+        "PMREMGenerator",
+        "sampler2DArray",
+        "textureSampleLevel"
+      ],
+      "sites": [
+        "discourse.threejs.org",
+        "threejs.org/examples",
+        "github.com",
+        "shadertoy.com",
+        "itch.io",
+        "reddit.com/r/threejs",
+        "reddit.com/r/webgpu",
+        "youtube.com",
+        "madewiththreejs.com",
+        "webgpu.rocks",
+        "bsky.app"
+      ]
+    },
+    "assets": {
+      "anchors": [
+        "Blender",
+        "Geometry Nodes",
+        "Cycles",
+        "bpy",
+        "glTF"
+      ],
+      "terms": [
+        "procedural",
+        "addon",
+        "scene file",
+        "bake",
+        "breakdown",
+        "simulation nodes",
+        "open source"
+      ],
+      "symbols": [
+        "ShaderNodeBsdfPrincipled",
+        "GeometryNodeTree",
+        "bpy.ops.export_scene.gltf",
+        "bmesh.ops",
+        "bpy.ops.object.bake",
+        "blender_manifest.toml"
+      ],
+      "sites": [
+        "extensions.blender.org",
+        "blenderartists.org",
+        "blender.org",
+        "projects.blender.org",
+        "github.com",
+        "reddit.com/r/blender",
+        "80.lv",
+        "youtube.com"
+      ]
+    },
+    "interaction": {
+      "anchors": [
+        "interactive",
+        "editor",
+        "canvas",
+        "design tool",
+        "local-first"
+      ],
+      "terms": [
+        "open source",
+        "Show HN",
+        "replay",
+        "demo",
+        "architecture",
+        "open format"
+      ],
+      "symbols": [
+        "OffscreenCanvas",
+        "requestAnimationFrame",
+        "getCoalescedEvents",
+        "applyUpdate"
+      ],
+      "sites": [
+        "news.ycombinator.com",
+        "github.com",
+        "reddit.com/r/SideProject",
+        "producthunt.com",
+        "observablehq.com",
+        "youtube.com"
+      ]
+    },
+    "discovery": {
+      "anchors": [],
+      "terms": [
+        "open source",
+        "launch",
+        "showcase",
+        "making of",
+        "source code",
+        "demo",
+        "breakdown"
+      ],
+      "symbols": [],
+      "sites": [
+        "github.com",
+        "news.ycombinator.com",
+        "reddit.com",
+        "producthunt.com",
+        "youtube.com",
+        "dev.to"
+      ]
+    },
+    "engines": {
+      "anchors": [
+        "Unity HDRP",
+        "Unreal Engine",
+        "Godot",
+        "Babylon.js",
+        "Bevy",
+        "PlayCanvas"
+      ],
+      "terms": [
+        "photoreal",
+        "minimal example",
+        "rendering pipeline",
+        "camera rig",
+        "hackathon",
+        "playable demo"
+      ],
+      "symbols": [
+        "ScriptableRenderPass",
+        "RenderingDevice",
+        "FGlobalShader",
+        "UWorld",
+        "ShaderMaterial"
+      ],
+      "sites": [
+        "github.com",
+        "gitlab.com",
+        "discussions.unity.com",
+        "forums.unrealengine.com",
+        "forum.godotengine.org",
+        "forums.babylonjs.com",
+        "itch.io",
+        "devpost.com",
+        "globalgamejam.org"
+      ]
+    },
+    "systems": {
+      "anchors": [
+        "CPU rasterizer",
+        "software Vulkan",
+        "virtual texturing",
+        "shader translation",
+        "WebGPU"
+      ],
+      "terms": [
+        "tile cache",
+        "fallback renderer",
+        "benchmark",
+        "headless",
+        "single file",
+        "WASM"
+      ],
+      "symbols": [
+        "requestAdapter",
+        "vkEnumeratePhysicalDevices",
+        "VK_DRIVER_FILES",
+        "GALLIUM_DRIVER",
+        "vkQueueSubmit"
+      ],
+      "sites": [
+        "github.com",
+        "gitlab.freedesktop.org",
+        "phoronix.com",
+        "khronos.org",
+        "graphics.stanford.edu",
+        "shader-slang.org",
+        "graphics.pixar.com",
+        "openusd.org",
+        "demozoo.org"
+      ]
+    },
+    "events": {
+      "anchors": [
+        "js13k",
+        "4k intro",
+        "global game jam",
+        "ludum dare",
+        "WebGPU"
+      ],
+      "terms": [
+        "play",
+        "source",
+        "release",
+        "postmortem",
+        "breakdown",
+        "scenes"
+      ],
+      "symbols": [
+        "wgsl",
+        "gl_FragCoord",
+        "GLTFLoader"
+      ],
+      "sites": [
+        "github.com",
+        "gitlab.com",
+        "codeberg.org",
+        "codepen.io",
+        "devpost.com",
+        "itch.io",
+        "js13kgames.com",
+        "ldjam.com",
+        "pouet.net",
+        "demozoo.org",
+        "globalgamejam.org",
+        "observablehq.com",
+        "discourse.threejs.org",
+        "bilibili.com",
+        "nicovideo.jp",
+        "jsfiddle.net",
+        "codesandbox.io",
+        "stackblitz.com",
+        "gist.github.com",
+        "mastodon.social",
+        "madewiththreejs.com",
+        "webgpu.rocks",
+        "bsky.app"
+      ]
+    }
+  },
+  "note": "These are editable search leads. Supply a custom JSON file, topic, symbols and synonyms for other fields. Each calendar date is inclusive in UTC. Search engines may use local dates and can ignore operators."
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fork comparison"
+  short_description: "Separate new work from syncs and stale copies"
+  default_prompt: "Use $compare-project-forks to trace which forks changed the original implementation and link to the exact commits."

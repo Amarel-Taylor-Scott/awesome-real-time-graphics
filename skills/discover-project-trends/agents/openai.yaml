@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project trend search"
+  short_description: "Find emerging projects with time-bounded searches"
+  default_prompt: "Use $discover-project-trends to find recent creative tools with original posts, working examples and dated evidence of attention."
