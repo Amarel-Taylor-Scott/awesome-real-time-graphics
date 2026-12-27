@@ -1,0 +1,92 @@
+{
+  "artifact": "index.html",
+  "checked": "2026-12-27",
+  "bytes": 20022,
+  "sha256": "7bede605ece66b77b5be58c03cace49bd123a268af520a0ce124c56f61b3d76d",
+  "browser": "Google Chrome 159.0.8154.113 headless",
+  "renderer": "Canvas 2D, --disable-gpu",
+  "controls": [
+    {
+      "control": "Route",
+      "frames": [
+        0,
+        121,
+        239
+      ],
+      "distinct_images": 3,
+      "repeated_frame_matches": true
+    },
+    {
+      "control": "Follow",
+      "frames": [
+        0,
+        121,
+        239
+      ],
+      "distinct_images": 3,
+      "repeated_frame_matches": true
+    },
+    {
+      "control": "Relief",
+      "frames": [
+        0,
+        121,
+        239
+      ],
+      "distinct_images": 3,
+      "repeated_frame_matches": true
+    },
+    {
+      "control": "Contours",
+      "frames": [
+        0,
+        121,
+        239
+      ],
+      "distinct_images": 3,
+      "repeated_frame_matches": true
+    },
+    {
+      "control": "Light",
+      "frames": [
+        0,
+        121,
+        239
+      ],
+      "distinct_images": 3,
+      "repeated_frame_matches": true
+    },
+    {
+      "control": "Waterline",
+      "frames": [
+        0,
+        121,
+        239
+      ],
+      "distinct_images": 3,
+      "repeated_frame_matches": true
+    },
+    {
+      "control": "Two clocks",
+      "frames": [
+        0,
+        121,
+        239
+      ],
+      "distinct_images": 3,
+      "repeated_frame_matches": true
+    }
+  ],
+  "other_requests": 0,
+  "script_errors": 0,
+  "largest_coordinate_delta": 1.1368683772161603e-13,
+  "rows": 240,
+  "output_png": [
+    1440,
+    840
+  ],
+  "test_viewports": [
+    "1220x900",
+    "390x850"
+  ]
+}

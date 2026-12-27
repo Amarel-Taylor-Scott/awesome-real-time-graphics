@@ -12,6 +12,10 @@ These are observations from one shared Linux workstation on 26 December 2026 UTC
 | [Can a waterfall run from one file?](waterfall.md) | Look at two local exports, particle counts and browser controls. |
 | [Can an interrupted render resume?](sequence.md) | Review the time and memory for ten independently encoded sections. |
 
+## Separate browser study
+
+[Map motion and path timing](map-motion/README.md) compares 240 positions on one route and includes a single-file viewer with seven ways to present the terrain. It was checked on December 27 in a separate browser environment. It is outside the seven workstation examples and has its own evidence and verification command.
+
 ## Recheck the figures
 
 Run `python3 verify.py` from the repository root with Python 3.11 or later. It reads only the included tables and the small diagnostic images. The verification covers the arithmetic, links between observations, known file hashes and consistency of the reports. It does not rerun the original applications. The original large scene, textures, machine logs, videos and soundtracks remain outside this repository.
