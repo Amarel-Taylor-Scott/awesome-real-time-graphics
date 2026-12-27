@@ -1,0 +1,16 @@
+mode,room,outbound,return,reachable,round_trip
+all,Entrance,Entrance,Entrance,True,True
+all,Hall,Entrance > Hall,Hall > Entrance,True,True
+all,Reading,Entrance > Hall > Reading,Reading > Hall > Entrance,True,True
+all,Sculpture,Entrance > Hall > Sculpture,Sculpture > Hall > Entrance,True,True
+all,Gallery,Entrance > Hall > Gallery,Gallery > Hall > Entrance,True,True
+broken,Entrance,Entrance,Entrance,True,True
+broken,Hall,Entrance > Hall,Hall > Entrance,True,True
+broken,Reading,Entrance > Hall > Reading,Reading > Hall > Entrance,True,True
+broken,Sculpture,Entrance > Hall > Sculpture,unreachable,True,False
+broken,Gallery,Entrance > Hall > Gallery,Gallery > Hall > Entrance,True,True
+hidden,Entrance,Entrance,Entrance,True,True
+hidden,Hall,unreachable,unreachable,False,False
+hidden,Reading,unreachable,unreachable,False,False
+hidden,Sculpture,unreachable,unreachable,False,False
+hidden,Gallery,unreachable,unreachable,False,False

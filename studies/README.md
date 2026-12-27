@@ -12,9 +12,11 @@ These are observations from one shared Linux workstation on 26 December 2026 UTC
 | [Can a waterfall run from one file?](waterfall.md) | Look at two local exports, particle counts and browser controls. |
 | [Can an interrupted render resume?](sequence.md) | Review the time and memory for ten independently encoded sections. |
 
-## Separate browser study
+## Separate browser studies
 
 [Map motion and path timing](map-motion/README.md) compares 240 positions on one route and includes a single-file viewer with seven ways to present the terrain. It was checked on December 27 in a separate browser environment. It is outside the seven workstation examples and has its own evidence and verification command.
+
+[Five rooms and a missing exit](panorama/README.md) tests an original gallery in two browser rendering paths. One missing link strands visitors in a room while leaving all five destinations reachable. Includes a C++ panorama generator, a viewer template, offline evidence and a graph check.
 
 ## Recheck the figures
 
