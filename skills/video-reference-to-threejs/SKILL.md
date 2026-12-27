@@ -33,6 +33,11 @@ Read measurement.json. Tracking uses optical flow in both directions. The solver
 python3 scripts/export.py motion study --title "$TITLE" --three "$VENDOR"
 ```
 
-Omit --three to write only camera.glb and projection.json. The optional self-contained HTML viewer expects trusted Three.js modules in one folder named three.module.min.js, three.core.min.js, OrbitControls.js and LICENSE. Tested with release 180 in a WebGL 2 browser. Open index.html, play the camera, seek, inspect holes in orbit view and verify the orientation of a near and a far landmark.
+Omit `--three` to write only camera.glb and projection.json. For the self-contained viewer, use files from one trusted [Three.js release](https://github.com/mrdoob/three.js/releases). Put these files together in the folder supplied to `--three`.
+
+- Use `build/three.module.js` and `build/three.core.js` from the r188 npm package, or the matching `three.module.min.js` and `three.core.min.js` pair from an earlier build such as r180. Keep the original file names. The minified pair takes precedence when both pairs are present.
+- Copy `examples/jsm/controls/OrbitControls.js` and the package's `LICENSE` into the same folder.
+
+Open index.html in a WebGL 2 browser, play the camera, seek, inspect holes in orbit view and verify the orientation of a near and a far landmark. Run `python3 -m unittest discover -s tests` from this skill folder to check the import map with local fixtures. No npm install or network request is needed for the unit tests.
 
 projection.json stores seconds, x, y, z and quaternion x, y, z, w in each camera row. The rig uses positive Y up and looks down negative Z at identity. Its scale is one camera baseline. Establish scale using a separately measured distance or state an explicit assumption. Place original surfaces, vegetation, light, water and objects in 3D. Compare camera height, visible horizon, occlusions, travel and time on unused frames. Keep estimated geometry separate from anything hand-modeled.

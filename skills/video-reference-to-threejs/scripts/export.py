@@ -97,13 +97,27 @@ def encode(b):return base64.b64encode(b).decode('ascii')
 def inline(vendor,controls=True):
     # Local, trusted copy of Three.js only. Include the upstream license.
     core='three-local-core'
-    names={'three':'three.module.min.js',core:'three.core.min.js'}
+    # npm's r188 build ships the plain pair. Keep the older pair when both exist.
+    for suffix in ('.min.js', '.js'):
+        module_file='three.module'+suffix
+        core_file='three.core'+suffix
+        if (vendor/module_file).is_file() and (vendor/core_file).is_file():
+            break
+    else:
+        raise FileNotFoundError('Supply a complete Three.js pair from the same release: '
+                                'three.module.js + three.core.js or three.module.min.js + three.core.min.js')
+    names={'three':module_file,core:core_file}
     if controls:names['orbit']='OrbitControls.js'
     modules={}
     for name,file in names.items():
-        script=(vendor/file).read_text().replace('./three.core.min.js',core)
+        script=(vendor/file).read_text(encoding='utf-8')
+        if name=='three':
+            relative='./'+core_file
+            if relative not in script:
+                raise ValueError(f'{file} must import {relative}. Use the original paired build files.')
+            script=script.replace(relative,core)
         modules[name]='data:text/javascript;base64,'+encode(script.encode())
-    license=(vendor/'LICENSE').read_text()
+    license=(vendor/'LICENSE').read_text(encoding='utf-8')
     return '<!--\n'+html.escape(license)+'\n-->\n<script type="importmap">'+json.dumps({'imports':modules})+'</script>'
 def export(d,vendor,title,out):
     m=json.loads((d/'measurement.json').read_text())
@@ -114,13 +128,15 @@ def export(d,vendor,title,out):
     projection=project_check(d,m,geo,rig)
     w,h=m['analysis_size'];fov=2*math.atan(h/(2*m['focal_px']))
     opts=m['thresholds']
+    # A missing viewer dependency must leave the requested output path reusable.
+    modules=inline(vendor) if vendor else None
     out.mkdir(exist_ok=False,parents=True)
     glb_hash=glb(out/'camera.glb',m,geo,rig,fov)
     data=dict(title=title,source=m['source'],credit=m['credit'],start=m['start_s'],clip=opts['clip'],aspect=w/h,hfov=m['fov_x_degrees_assumed'],vfov=math.degrees(fov),check=projection,cam=[np.hstack(row).tolist() for row in zip(*rig)],vertices=len(geo[0]),triangles=len(geo[2]),glb_sha256=glb_hash)
     (out/'projection.json').write_text(json.dumps(data,indent=2,allow_nan=False))
     if vendor:
         data['arrays']=[encode(a.tobytes()) for a in geo]
-        text=(HERE.parent/'references'/'viewer.html').read_text().replace('<!--MODULES-->',inline(vendor)).replace('__SURVEY__',json.dumps(data,ensure_ascii=True,allow_nan=False).replace('<','\\u003c'))
+        text=(HERE.parent/'references'/'viewer.html').read_text().replace('<!--MODULES-->',modules).replace('__SURVEY__',json.dumps(data,ensure_ascii=True,allow_nan=False).replace('<','\\u003c'))
         (out/'index.html').write_text(text)
     print({k:data[k] for k in ('vertices','triangles','check','glb_sha256')})
 if __name__=='__main__':
