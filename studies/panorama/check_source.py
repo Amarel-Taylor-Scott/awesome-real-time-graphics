@@ -26,6 +26,10 @@ for check in record['checks']:
     assert check['keyboard_turn_degrees'] == 15
     assert check['blocked_return_stays_in_sculpture']
     assert check['hidden_links_at_start'] == 0
+    if 'WebGL' in check['renderer']:
+        reset = check['restore']
+        assert reset['same_length'] and reset['same_state'] and reset['compared'] > 0
+        assert reset['gl_error'] == reset['changed_bytes'] == 0
     route = check['route_ids']
     assert route[:3] == [0, 1, 3] and (3, 1) not in examples[1]
     assert set(zip(route, route[1:])) == set(route_check.FULL)

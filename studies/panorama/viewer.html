@@ -137,11 +137,28 @@ function makeGPU(){
    gl.drawArrays(gl.TRIANGLES,0,3)
  }}
 }
-const engine=location.hash==='#canvas'?makeCPU():makeGPU()
+let engine=location.hash==='#canvas'?makeCPU():makeGPU()
+let lost=false
+canvas.addEventListener('webglcontextlost',event=>{
+ event.preventDefault()
+ lost=true
+ $('load').hidden=false
+ $('load').textContent='Reconnecting the view…'
+})
+canvas.addEventListener('webglcontextrestored',()=>{
+ try{
+  engine=makeGPU()
+  lost=false
+  $('load').hidden=true
+  queue()
+ }catch(error){
+  $('load').textContent='3D unavailable. Reopen the gallery with #canvas for the software view.'
+ }
+})
 const set=(id,v)=>$(id).textContent=v
 function draw(){
  dirty=false
- if(!signal)return
+ if(!signal||lost)return
  const W=pane.clientWidth,H=pane.clientHeight
  const f=Math.min(devicePixelRatio||1,engine.limit/Math.max(W,H))
  if(canvas.width!==Math.round(f*W)||canvas.height!==Math.round(f*H)){canvas.width=Math.round(f*W);canvas.height=Math.round(f*H)}

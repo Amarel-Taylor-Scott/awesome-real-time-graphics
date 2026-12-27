@@ -95,6 +95,44 @@ with sync_playwright() as pw:
         toward()
         into(3)
         shot('sculpture')
+        if 'WebGL' in report['renderer']:
+            # Trigger a single supported loss in this test context only.
+            report['restore'] = a.evaluate("""async () => {
+              const gl = canvas.getContext('webgl2')
+              const ext = gl.getExtension('WEBGL_lose_context')
+              if (!ext) throw new Error('No WEBGL_lose_context extension')
+              const read = () => {
+                const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight
+                const bytes = new Uint8Array(w * h * 4)
+                gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, bytes)
+                return bytes
+              }
+              const original = read()
+              const state = () => JSON.stringify([room, yaw, pitch, mode, travel])
+              const prior = state()
+              const report = await new Promise((resolve, reject) => {
+                const timer = setTimeout(() => reject(new Error('Restore timeout')), 10000)
+                canvas.addEventListener('webglcontextlost', ev => {
+                  if (!ev.defaultPrevented) reject(new Error('Loss was not handled'))
+                  else setTimeout(() => ext.restoreContext(), 80)
+                }, {once:true})
+                canvas.addEventListener('webglcontextrestored', () => {
+                  requestAnimationFrame(() => requestAnimationFrame(() => {
+                    const fresh = read()
+                    const changed = original.reduce((n, v, i) => n + (fresh[i] !== v), 0)
+                    clearTimeout(timer)
+                    resolve({changed_bytes:changed, same_state:prior === state(),
+                             compared:original.length, same_length:fresh.length === original.length,
+                             gl_error:gl.getError()})
+                  }))
+                }, {once:true})
+                ext.loseContext()
+              })
+              return report
+            }""")
+            check = report['restore']
+            assert check['compared'] > 0 and check['same_length'] and check['same_state']
+            assert check['changed_bytes'] == 0 and check['gl_error'] == 0
         toward()
         assert a.locator('#pins button').count()==0
         assert a.evaluate('()=>{go(1);return room}')==3

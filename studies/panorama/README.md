@@ -41,3 +41,9 @@ The optional browser test in preview.py uses Python Playwright with a locally in
 An early scene allowed a window backdrop to cross into a neighboring room. We narrowed the exterior scenery, added a geometric check and regenerated all views. An exhaustive route test also caught an incorrect initial assumption that the hall-to-entrance link always exists. It now treats that edge like every other link.
 
 All geometry, materials, interface and code were authored for this demonstration. There is no third-party media or separate asset license. Check the terms of the repository and retain the exact source revision with any result.
+
+## Recovering a lost graphics context
+
+In an early build, the WebGL loss event was unhandled. The updated viewer prevents the default loss behavior and rebuilds its program and panoramic texture after restoration, preserving the room, route and orientation. The renderer needs no vertex buffer because the vertex shader generates the fullscreen triangle.
+
+The optional browser test now uses the [context-loss extension](https://developer.mozilla.org/en-US/docs/Web/API/WEBGL_lose_context) once in the WebGL view. It compares the raw RGBA bytes, room, orientation, links and visit history with the saved state, then continues through the remaining route. A missing extension or restore after the ten-second limit fails the test. The Canvas 2D fallback has no WebGL objects to restore. The browser simulation does not test operating-system or driver failures.

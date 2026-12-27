@@ -2,8 +2,8 @@
   "checked": "2026-12-27",
   "viewer": {
     "name": "index.html",
-    "bytes": 5733156,
-    "sha256": "e0f6f9c5931bc40c6f9a014fa2391de30190bf75b7c878968a50066d8e6ee419"
+    "bytes": 5733583,
+    "sha256": "67bcac00b3ff8cb123138dd501656f86789e64ae8024b0b80c9689985aa135ee"
   },
   "images": [
     {
@@ -40,8 +40,8 @@
     },
     {
       "name": "viewer.html",
-      "bytes": 21531,
-      "sha256": "7aedeedc770d6e536c5ee78bf53202aa93d9b59e07301bcf143a4887e9409c5f"
+      "bytes": 21958,
+      "sha256": "1ef3f2f07047888208c1d8e6cd8609a8a898c268bcf0f0917fc3fcb582cafb1e"
     },
     {
       "name": "pack.py",
@@ -94,6 +94,13 @@
         ]
       ],
       "keyboard_turn_degrees": 15,
+      "restore": {
+        "changed_bytes": 0,
+        "same_state": true,
+        "compared": 1755648,
+        "same_length": true,
+        "gl_error": 0
+      },
       "blocked_return_stays_in_sculpture": true,
       "route_ids": [
         0,
