@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Seven ways to move a map · Teleion Labs</title>
+<style>
+*{box-sizing:border-box}:root{--base:#0b2027;--panel:#102d34;--cream:#fcf6e5;--ink:#c8dbd8;--mint:#90e4c9;--dim:#91afaf;--edge:#355358;--sand:#ffd585}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--base)}
+main{max-width:1350px;padding:18px 4% 48px;margin:auto}header,nav,.line,.buttons,.actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}header,.line{justify-content:space-between}header{border-bottom:1px solid var(--edge);padding-bottom:17px}h1,h2,p{margin:0}
+h1,h2{font:normal clamp(38px,4.8vw,69px)/1.11 Georgia;color:var(--cream);letter-spacing:-.035em;margin:24px 0 10px}h2{font-size:32px;margin:10px 0 13px}p{max-width:88ch;margin-bottom:12px}a{color:var(--mint);text-underline-offset:4px}small,.data{font:600 12px/1.5 ui-monospace,monospace;color:var(--mint);letter-spacing:1.1px;text-transform:uppercase}
+input,button{font:inherit;cursor:pointer;max-width:100%;accent-color:var(--mint)}button{font-size:14px;border:1px solid #44666b;border-radius:8px;padding:9px 13px;background:#17363f;color:#eaf6ef}button:hover{border-color:var(--mint)}button:focus-visible,input:focus-visible{outline:3px solid var(--sand);outline-offset:3px}nav{gap:6px;margin:22px 0 14px}nav button{display:flex;align-items:center;gap:9px;text-align:left;flex-grow:1;justify-content:center}nav button b{font:12px ui-monospace,monospace;color:#a0c1bf}button.selected,button.main{background:var(--mint);border-color:var(--mint);color:#0c252d;font-weight:650}button.selected b{color:#194e44}
+section{display:grid;grid-template-columns:2fr .96fr;gap:15px}figure{margin:0;min-width:0;align-self:start}canvas{display:block;max-width:100%;width:100%;aspect-ratio:12/7;background:#12343c;border-radius:12px;border:1px solid var(--edge)}aside{background:var(--panel);border:1px solid var(--edge);padding:23px;border-radius:12px;min-width:0}
+.controls{background:var(--panel);padding:14px 15px;border-radius:12px;margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}#pos{flex:1;min-width:120px}output{font:14px ui-monospace,monospace;min-width:85px}#readout{font:600 17px/1.5 ui-monospace,monospace;color:var(--sand);margin:12px 0}
+.note,details{font-size:14px;line-height:1.55;color:#c0d2cf}.note{padding:5px 0 0}aside hr{margin:15px 0;border:none;border-bottom:1px solid var(--edge)}aside .lead{color:var(--cream);font-size:20px;line-height:1.28}
+.actions{justify-content:space-between;margin:14px 0}details{margin:12px 0;padding:14px 17px;border:1px solid var(--edge);border-radius:10px}summary{cursor:pointer;color:var(--mint)}details p{margin:12px 0}code{overflow-wrap:anywhere;color:var(--sand)}.dot{display:inline-block;vertical-align:middle;width:11px;height:11px;border-radius:8px;background:#f7d276;margin-right:6px;border:1px solid #456}.dot.second{background:#aeffff}#accessible{font-size:13px;color:var(--dim);margin:7px 0}.legend{font-size:13px;color:var(--ink)}
+@media(max-width:935px){section{grid-template-columns:1fr}nav{display:grid;grid-template-columns:repeat(4,1fr)}nav button{padding:8px;gap:4px}aside{padding:16px}}
+@media(max-width:550px){main{padding:15px 3% 45px}header small{font-size:10px}h1{font-size:43px}nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{justify-content:flex-start;padding:8px}nav button:last-child{grid-column:1/-1}.controls{gap:7px;padding:11px}button{font-size:13px;padding:9px}#pos{flex-basis:100%;order:5}output{margin-left:auto;font-size:13px}.note{font-size:13px}}
+</style></head>
+<body><main>
+<header><small>Teleion Labs · map motion lab</small><span class="data">01 / 07 &nbsp; · &nbsp; <span id="mode">Route</span></span></header>
+<h1>Seven ways to move a map</h1>
+<p>One invented island, one route and seven visual decisions. Scrub the same ten-second timeline, then switch views to find what makes the explanation clearest.</p>
+<nav id="tabs" aria-label="Motion studies"></nav>
+<section><figure>
+<canvas width="1440" height="840" id="surface" aria-label="Synthetic island with a route across its surface"></canvas>
+<div class="controls"><button class="main" id="play">Play</button><button id="home">Start</button><input aria-label="Frame number" id="pos" type="range" min="0" max="239" step="1" value="105"><button aria-label="Previous frame" id="prev">−1</button><button aria-label="Next frame" id="next">+1</button><output id="frame">106 / 240</output></div>
+<div id="accessible"></div>
+<div class="actions"><span class="legend"><span class="dot"></span><span id="key">Travel by distance</span> &nbsp; <span id="second"><span class="dot second"></span>Travel by parameter</span></span><div class=buttons><button id="save">Save frame</button><button id="csv">Get coordinates</button></div></div>
+</figure>
+<aside><small id="count">FIELD STUDY</small><h2 id="title"></h2><p id="lead" class="lead"></p><p id="explain"></p><hr>
+<small>At this frame</small><div id="readout"></div><p class=note id="how"></p><hr><small>A test for the editor</small><p id="experiment" class="note"></p></aside></section>
+<details open><summary>How the comparison works</summary>
+<p>All seven views use the same synthetic height field. The route is a cubic Bézier with control points <code>(60,280) (70,250) (500,40) (610,180)</code> in map coordinates. The gold marker travels using a cumulative length table with 4,096 divisions. The pale blue marker in the comparison takes equal steps in the curve parameter. Both schedules include the endpoints.</p>
+<p id="metrics"></p>
+<p>The difference describes motion in the flat coordinate system. Perspective, zoom and terrain slope can change the speed on screen. This page measures a mathematical path and does not benchmark a rendering engine or predict audience response. The <a href="https://threejs.org/docs/pages/Curve.html" target="_blank" rel="noreferrer">Three.js Curve documentation</a> describes a related distinction between ordinary and length-based sampling.</p></details>
+<details><summary>Reusing the study</summary><p>The viewer runs entirely on this device without a key, account, remote asset or sound. Save a PNG of the current drawing or export both schedules as a CSV. The relief line is drawn as an overlay to keep the route visible behind ridges. The frame counter represents 240 sample positions at 24 frames per second. Browser playback may skip displayed frames on a slow machine. Use the slider to inspect exact samples. Colors are illustrative and heights are arbitrary units. The waterline study marks low cells without testing water connectivity. Do not use the map for real navigation or hazard assessment.</p></details>
+</main>
+<script>
+'use strict';
+const modes=[
+ ['Route','Reveal the route','Where is the next stop?','Keep the frame fixed and draw just the part of the path already traveled. The empty space ahead carries the question.','The marker follows nearly equal distances in the flat map. Its position comes from the measured route, not a percentage of the image width.','Hide the ending marker for a second version. Can someone still point to the destination?'],
+ ['Follow','Follow the bend','Keep the traveler in sight.','A closer camera moves with the marker. A small overview preserves the relationship between the current position and the whole route.','The camera stops at the edge of the island. The marker can continue through the margin instead of dragging empty space into view.','Compare a close-up with and without the locator. Ask which side of the island the journey is on.'],
+ ['Relief','Lift the relief','One line becomes a climb.','The top-down grid tilts while its elevation grows. Every point on the route reads its height from the same field as the ground.','Height is deliberately exaggerated. Changing the angle reveals the shape of the ground without changing the route.','Pause before the tilt and predict which ridge the route approaches. Check the prediction after the tilt.'],
+ ['Contours','Reveal a height band','One contour at a time.','A bright line sweeps from the shore to the highest terrain. It joins points of equal height. The same color scale stays in place.','The counter uses sampled land cells at or below the line. It does not measure the volume of a mountain.','Compare the moving line with a still set of contours. Can someone name the highest region sooner?'],
+ ['Light','Move the light','Did the ridge change?','Rotate one directional light around a static surface. Slope and color stay fixed. The bright and shaded faces trade places.','Shading comes from neighboring height samples. No elevation changes during this study.','Hold the first and opposite lighting positions side by side. Which makes a valley look like a ridge?'],
+ ['Waterline','Raise the cutoff','Where does the route dip?','Increase one height threshold. A pale edge traces the new boundary, and the line changes color where the path falls below it.','This threshold test also marks isolated depressions. It does not simulate flow, drainage or real flooding.','Compare the highlighted low segments with a version that colors only the terrain. Ask which segments are below the threshold.'],
+ ['Two clocks','Test the timing','Both start and finish together.','The gold and blue dots follow the same curve at the same frame count. Only the rule used to step along the curve changes.','The gap is the straight-line distance between current positions. It returns to zero at both endpoints.','Pause at frame 60, then at frame 180. Does the gap grow or shrink? Check the coordinates before interpreting the motion.']
+];
+const $=id=>document.getElementById(id),C=$('surface'),g=C.getContext('2d',{alpha:false}),pi=Math.PI;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t;
+let scene=0,n=105,playing=false,start=0,raf=0;
+// Grid spacing and surface heights are in arbitrary map units.
+const W=720,H=420,D=4,N=W/D,M=H/D;
+const point=t=>{let p=1-t;return [60*p**3+3*70*t*p*p+3*500*t*t*p+610*t**3,280*p**3+3*250*t*p*p+3*40*t*t*p+180*t**3]};
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),len=[0];
+for(let i=1;i<=4096;i++)len.push(len[i-1]+dist(point((i-1)/4096),point(i/4096)));
+// Invert sampled cumulative length with a binary search and a linear step.
+function walk(u){
+ if(u<=0||u>=1)return point(u);
+ const target=u*len[4096];let lo=0,hi=4096;
+ while(hi-lo>1){const mid=(lo+hi)>>1;if(len[mid]<target)lo=mid;else hi=mid}
+ return point((lo+(target-len[lo])/(len[hi]-len[lo]))/4096)
+}
+const gold=Array.from({length:240},(_,i)=>walk(i/239)),blue=Array.from({length:240},(_,i)=>point(i/239));
+function stats(p){const s=p.slice(1).map((v,i)=>dist(v,p[i])),mean=s.reduce((a,b)=>a+b)/s.length;
+return [Math.max(...s)/Math.min(...s),Math.sqrt(s.map(v=>(v-mean)**2).reduce((a,b)=>a+b)/s.length)/mean]}
+const gb=stats(gold),bb=stats(blue);
+$('metrics').textContent='Measured across all 239 steps on this route, the longest step was '+bb[0].toFixed(3)+' times the shortest with constant parameter increments. With distance-based timing that ratio fell to '+gb[0].toFixed(3)+'. Step-length variation relative to the mean was '+(bb[1]*100).toFixed(2)+'% and '+(gb[1]*100).toFixed(3)+'%, respectively.';
+function altitude(x,y){
+ const peak=(u,v,a,b)=>Math.exp(-(((x-u)/a)**2+((y-v)/b)**2));
+ return -23+72*peak(365,192,274,138)+46*peak(242,205,92,91)+56*peak(462,129,80,61)+39*peak(142,279,103,50)+48*peak(545,254,101,60)+25*peak(646,116,38,27)+7*Math.sin(x*.056+y*.019)*Math.cos(y*.062-x*.008)+4*Math.sin(x*.13+y*.063)+2.6*Math.cos(.19*y+.05*x)
+}
+const grid=Array.from({length:M+1},(_,j)=>Array.from({length:N+1},(_,i)=>altitude(i*D,j*D)));
+const peak=Math.max(...grid.flat()),cells=grid.slice(0,-1).flatMap(v=>v.slice(0,-1)),dry=cells.filter(x=>x>0);
+function terrain(x,y){
+ let i=clamp(Math.floor(x/D),0,N-1),j=clamp(Math.floor(y/D),0,M-1),u=x/D-i,v=y/D-j;
+ return lerp(lerp(grid[j][i],grid[j][i+1],u),lerp(grid[j+1][i],grid[j+1][i+1],u),v)
+}
+const palette=[[-40,[14,40,57]],[-14,[19,68,84]],[-3,[24,115,119]],[-.001,[45,140,142]],[0,[245,214,152]],[6,[205,199,133]],[18,[113,164,113]],[34,[62,126,99]],[49,[74,110,86]],[68,[144,135,99]],[86,[206,185,145]],[95,[245,232,200]],[135,[255,248,235]]];
+function color(z){let k=1;while(k<palette.length-1&&palette[k][0]<z)k++;let [a,src]=palette[k-1],[b,dest]=palette[k];return src.map((v,i)=>lerp(v,dest[i],clamp((z-a)/(b-a),0,1)))}
+const patches=[];for(let y=0;y<M;y++)for(let x=0;x<N;x++){
+ const q=grid[y][x],a=grid[y][x+1],b=grid[y+1][x+1],c=grid[y+1][x];
+ patches.push({x:x*D,y:y*D,h:[q,a,b,c],mean:(q+a+b+c)/4,dx:(a+b-q-c)/(2*D),dy:(b+c-q-a)/(2*D),color:color((q+a+b+c)/4)});
+}
+function shade(p,light,water){
+ const z=p.mean-water;if(z<=0)return water===0?p.color:color(z);
+ let amount=.88+.52*((p.dx*light[0]+p.dy*light[1]+.5)/Math.hypot(1,p.dx,p.dy));
+ return p.color.map(v=>v*amount)
+}
+const rgb=c=>'rgb('+c.map(v=>clamp(v,0,255)|0).join(',')+')';
+const white='#fff8dc',hot='#ffc860',cool='#a4f3ff',ink='#081e2b';
+function path(ctx,ps,stroke,width,closed=false){
+ if(!ps.length)return;
+ ctx.beginPath();ctx.moveTo(...ps[0]);for(let i=1;i<ps.length;i++)ctx.lineTo(...ps[i]);if(closed)ctx.closePath();ctx.lineWidth=width;ctx.strokeStyle=stroke;ctx.stroke()
+}
+function dot(ctx,x,y,r,c){ctx.beginPath();ctx.fillStyle=c;ctx.arc(x,y,r,0,2*pi);ctx.fill()}
+function label(ctx,s,x,y,c=white,align='left',size=13){
+ ctx.font='bold '+size+'px system-ui';ctx.textAlign=align;ctx.fillStyle=ink;ctx.lineWidth=3;ctx.strokeStyle=ink;ctx.strokeText(s,x,y);ctx.fillStyle=c;ctx.fillText(s,x,y)
+}
+// March edges of each cell. Use the center elevation to disambiguate saddles.
+function contours(ctx,z,col,width,proj){
+ ctx.strokeStyle=col;ctx.lineWidth=width;ctx.beginPath();
+ for(let p of patches){
+  let pts=[],v=p.h;
+  for(let i=0;i<4;i++){
+   let j=(i+1)%4;if((v[i]<z)===(v[j]<z))continue;
+   let f=(z-v[i])/(v[j]-v[i]),x=lerp(i===1||i===2?D:0,j===1||j===2?D:0,f),y=lerp(i>=2?D:0,j>=2?D:0,f);
+   pts.push(proj(p.x+x,p.y+y,z))
+  }
+  if(pts.length===2){ctx.moveTo(...pts[0]);ctx.lineTo(...pts[1])}
+  else if(pts.length===4){if((p.mean<z)===(v[0]<z))pts.push(pts.shift());ctx.moveTo(...pts[0]);ctx.lineTo(...pts[1]);ctx.moveTo(...pts[2]);ctx.lineTo(...pts[3])}
+ }
+ ctx.stroke()
+}
+const cache=document.createElement('canvas');cache.width=1440;cache.height=840;
+function drawBase(ctx,ang,level){
+ const light=[Math.cos(ang),Math.sin(ang)];
+ ctx.setTransform(2,0,0,2,0,0);
+ for(let p of patches){ctx.fillStyle=rgb(shade(p,light,level));ctx.fillRect(p.x,p.y,D,D)}
+ for(let z=0;z<peak;z+=10)if(z>=level)contours(ctx,z,z===0?'#ffedaac7':'#203b3d80',z===0?1:.55,(x,y)=>[x,y]);
+ if(level>0)contours(ctx,level,'#d3eeff',1.45,(x,y)=>[x,y]);
+ ctx.lineWidth=.45;ctx.strokeStyle='#ccdbcd40';
+ for(let i=0;i<W;i+=60){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,H);ctx.stroke()}
+ for(let i=0;i<H;i+=60){ctx.beginPath();ctx.moveTo(0,i);ctx.lineTo(W,i);ctx.stroke()}
+}
+drawBase(cache.getContext('2d'),-2.35,0);
+// A fixed frame index determines the picture, so a seek is reproducible.
+function paint(){
+ const u=n/239,focus=gold[n],e=u*u*(3-2*u),light=-2.35+u*pi*2,wl=scene===5?e*58:0;
+ g.setTransform(2,0,0,2,0,0);g.fillStyle='#0b2837';g.fillRect(0,0,W,H);g.save();g.lineJoin='round';g.lineCap='round';
+ let proj=(x,y,z)=>[x,y];
+ if(scene===2){
+  let tilt=1.01*e,sc=.97,ca=Math.cos(tilt),sa=Math.sin(tilt);
+  proj=(x,y,z)=>[360+(x-360)*sc,210+(y-210)*ca*sc-(Math.max(z,0)*1.27-42)*sa];
+  for(let p of patches){let x=p.x,y=p.y,v=p.h;
+   let points=[proj(x,y,v[0]),proj(x+D,y,v[1]),proj(x+D,y+D,v[2]),proj(x,y+D,v[3])];
+   g.beginPath();g.moveTo(...points[0]);for(let j=1;j<4;j++)g.lineTo(...points[j]);g.closePath();
+   g.fillStyle=rgb(shade(p,[-.7,-.7],0));g.fill();g.strokeStyle=g.fillStyle;g.lineWidth=.7;g.stroke()
+  }
+ }else if(scene===4||scene===5)drawBase(g,scene===4 ? light : -2.35,wl);
+ else{
+  if(scene===1){
+   const z=2.05,cx=clamp(focus[0],W/(2*z),W-W/(2*z)),cy=clamp(focus[1],H/(2*z),H-H/(2*z));
+   g.translate(W/2,H/2);g.scale(z,z);g.translate(-cx,-cy)
+  }
+  g.drawImage(cache,0,0,W,H)
+ }
+ if(scene===3){
+  let z=peak*u*.985;contours(g,z,ink,4,proj);contours(g,z,hot,2,proj)
+ }
+ let line=gold.map(([x,y])=>proj(x,y,terrain(x,y)+.6));
+ if(scene!==3&&scene!==4){
+  const part=scene===0?line.slice(0,n+1):line,pw=scene===1 ? .6 : 1;
+  path(g,part,ink,6*pw);path(g,part,hot,3.4*pw);
+  if(scene===5)for(let i=1;i<gold.length;i++)if(terrain(...gold[i])<wl)path(g,[line[i-1],line[i]],'#ffa2a8',4);
+  for(let [i,s]of [[0,'Port'],[239,'Cape']]){let [x,y]=line[i];dot(g,x,y,6,ink);dot(g,x,y,3.5,white);label(g,s,x,y-13,white,'center',13)}
+  if([0,1,6].includes(scene)){
+   let [x,y]=line[n],r=scene===1?6:10;dot(g,x,y,r+2,ink);dot(g,x,y,r,hot);dot(g,x,y,r*.44,ink)
+  }
+  if(scene===6){
+   let [x,y]=blue[n];dot(g,x,y,6.5,ink);dot(g,x,y,5,cool)
+  }
+ }
+ g.restore();
+ if(scene===1){
+  let x=W-169,y=H-110;g.fillStyle=ink;g.fillRect(x-3,y-3,151,91);g.drawImage(cache,x,y,145,85);
+  dot(g,x+focus[0]*145/W,y+focus[1]*85/H,5,ink);dot(g,x+focus[0]*145/W,y+focus[1]*85/H,3,hot)
+ }
+ if(scene===4){
+  const x=W-58,y=61;dot(g,x,y,32,ink);path(g,[[x,y],[x+Math.cos(light)*21,y+Math.sin(light)*21]],hot,2);dot(g,x+Math.cos(light)*21,y+Math.sin(light)*21,5,hot);
+  label(g,'Light',x,y+51,white,'center',13)
+ }
+ label(g,'FICTIONAL ISLAND',19,30,white,'left',12);
+ let level=peak*u*.985;
+ let status=['Route drawn  '+(u*100).toFixed(1)+'%','Camera follows sample '+(n+1)+' / 240','Tilt  '+(1.01*e*180/pi).toFixed(1)+'°','Land at or below line  '+(dry.filter(z=>z<=level).length/dry.length*100).toFixed(1)+'%','Light rotated  '+(360*u).toFixed(0)+'°','Route samples below cutoff  '+gold.filter(v=>terrain(...v)<wl).length+' / 240','Marker gap  '+dist(gold[n],blue[n]).toFixed(1)+' units'][scene];
+ label(g,status,18,H-18,white,'left',13);
+ $('pos').value=n;$('frame').textContent=(n+1)+' / 240';$('readout').textContent=status;
+ $('accessible').textContent='Frame '+(n+1)+' · '+(n/FPS).toFixed(2)+' s · Synthetic terrain in arbitrary units.';
+}
+const FPS=24;
+function pause(){playing=false;cancelAnimationFrame(raf);$('play').textContent='Play'}
+function frame(now){if(!playing)return;n=Math.min(239,Math.floor((now-start)*FPS/1000));paint();if(n===239)pause();else raf=requestAnimationFrame(frame)}
+function choose(i){scene=i;let m=modes[i];$('mode').parentElement.innerHTML='0'+(i+1)+' / 07 &nbsp; · &nbsp; <span id="mode">'+m[0]+'</span>';
+ ['title','lead','explain','how','experiment'].forEach((k,j)=>$(k).textContent=m[j+1]);
+ $('second').hidden=i!==6;$('count').textContent='Motion study 0'+(i+1);$('key').textContent=['Route traveled','Traveler','Route across relief','Active contour','Light direction','Route above cutoff · pink below','Travel by distance'][i];
+ Array.from($('tabs').children).forEach((b,j)=>{b.classList.toggle('selected',i===j);b.setAttribute('aria-pressed',String(i===j))});paint()}
+modes.forEach((m,i)=>{let b=document.createElement('button');b.innerHTML='<b>0'+(i+1)+'</b>'+m[0];b.onclick=()=>choose(i);$('tabs').appendChild(b)});
+$('play').onclick=()=>{if(playing){pause();return}if(n===239)n=0;start=performance.now()-n*1000/FPS;playing=true;$('play').textContent='Pause';frame(performance.now())};
+function seek(j){pause();n=clamp(j,0,239);paint()}
+$('pos').oninput=()=>seek(+$('pos').value);$('home').onclick=()=>seek(0);$('prev').onclick=()=>seek(n-1);$('next').onclick=()=>seek(n+1);
+function download(blob,file){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('save').onclick=()=>{pause();const file='map-'+(scene+1)+'-frame-'+(n+1)+'.png';C.toBlob(blob=>download(blob,file))};
+$('csv').onclick=()=>{let s='frame,time_seconds,uniform_x,uniform_y,distance_x,distance_y\n'+gold.map((v,i)=>[i+1,i/24,...blue[i],...v].join(',')).join('\n');download(new Blob([s],{type:'text/csv'}),'map-positions.csv')};
+choose(0);
+</script></body></html>
